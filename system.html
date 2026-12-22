@@ -26,8 +26,8 @@
     <div class="steps">
       <div class="card step"><h3>Read</h3><p>CGM readings arrive about every five minutes.</p></div>
       <div class="card step"><h3>Classify</h3><p>Fixed rules name the situation. No model is used here.</p></div>
-      <div class="card step highlight"><h3>Match</h3><p>Find similar past episodes of this user: glucose level, active insulin, time of day, meal.</p></div>
-      <div class="card step"><h3>Decide</h3><p>Send a message only if messages helped in those past cases.</p></div>
+      <div class="card step highlight"><h3>Match</h3><p>Find similar past episodes of this user.</p></div>
+      <div class="card step"><h3>Decide</h3><p>Fixed rules decide whether a message is sent. Silence is the default.</p></div>
       <div class="card step"><h3>Check</h3><p>A safety layer reads the message before the user sees it.</p></div>
     </div>
     <p class="muted" style="margin-top:12px">Step 3 is the part no current product has, and it is what makes step 4 possible.</p>
@@ -35,19 +35,19 @@
 
   <section>
     <h2>Episodic Memory</h2>
-    <p class="lead">An episode has three parts. Because the action is stored together with the result, the system can tell whether sending a message actually helped, which a statistics app cannot do.</p>
+    <p class="lead">An episode keeps three things together: the situation, what the system did, and the glucose course that followed.</p>
     <div class="grid episode">
       <div class="card"><p class="label">The situation</p><p>Falling, 82 mg/dL, insulin still active, 18:40, two hours after a meal.</p></div>
       <div class="card"><p class="label">The action</p><p>A short warning was sent, or no message was sent and the reason was recorded.</p></div>
-      <div class="card"><p class="label">The result</p><p>The low was avoided, measured over the next six hours.</p></div>
+      <div class="card"><p class="label">What followed</p><p>The glucose course over the next six hours.</p></div>
     </div>
   </section>
 
   <section>
     <h2>Use Cases</h2>
     <div class="grid">
-      <div class="card"><h3>Before a low</h3><p>A short message at the point where acting early still prevents the low, because in similar past episodes acting at this point worked and waiting did not.</p></div>
-      <div class="card"><h3>During a low</h3><p>A reminder of what worked for this user before, such as a specific food or waiting a set time, and that they have handled this situation already.</p></div>
+      <div class="card"><h3>Before a low</h3><p>A short, calm check-in when the situation starts to turn, instead of another alarm.</p></div>
+      <div class="card"><h3>During a low</h3><p>A short message that acknowledges the moment and reminds the user that they have handled similar situations before.</p></div>
     </div>
   </section>
 
@@ -71,7 +71,7 @@
           <li>every message is checked before display</li>
           <li>limits are written in code, not in prompts</li>
           <li>personalisation changes timing, not limits</li>
-          <li>380 automated tests cover these rules</li>
+          <li>automated tests cover these rules</li>
         </ul>
       </div>
     </div>
@@ -85,8 +85,10 @@
         <ul class="plain">
           <li>live CGM data read continuously</li>
           <li>situation classification by fixed rules</li>
-          <li>safety layer with 380 automated tests</li>
+          <li>safety layer covered by automated tests</li>
           <li>episodes recorded and scored automatically</li>
+          <li>similar past episodes retrieved for the current situation</li>
+          <li>a mobile-first web client showing the latest reading, its trend and check-ins</li>
           <li>a replay tool that tests past decisions against real recorded data</li>
         </ul>
       </div>
@@ -107,7 +109,6 @@
     <h2>Planned Additions</h2>
     <div class="grid">
       <div class="card"><h3>Journal</h3><p>The user writes how they feel and what symptoms they have. This is stored with the episode and matched later.</p></div>
-      <div class="card"><h3>Size of response</h3><p>Not only whether to act, but how much, based on what this user's own corrections did before.</p></div>
       <div class="card"><h3>Summarised patterns</h3><p>Many episodes combined into a few clear statements about the user, each with the number of cases behind it.</p></div>
     </div>
   </section>
